@@ -17,18 +17,21 @@
         "version": "    npm run start:build",
         "lint": "    eslint --flag v10_config_lookup_from_file --report-unused-disable-directives .",
         "lint:fix": "eslint --flag v10_config_lookup_from_file --fix                              .",
-        "test": "npm run lint",
+        "vitest": "vitest run",
+        "test": "npm run lint && npm run vitest",
         "postinstall": "./scripts/postinstall.sh"
     },
     "devDependencies": {
         "@babel/core": "^7.28.5",
+        "@babel/plugin-transform-runtime": "^7.28.5",
         "@babel/preset-env": "^7.28.5",
         "@babel/preset-react": "^7.28.5",
-        "@babel/plugin-transform-runtime": "^7.28.5",
         "@rollup/plugin-babel": "^6.1.0",
         "@rollup/plugin-commonjs": "^29.0.0",
         "@rollup/plugin-node-resolve": "^16.0.3",
         "@stylistic/eslint-plugin": "^5.6.1",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
         "cssnano": "^7.1.2",
         "eslint": "^9.39.2",
         "eslint-config-ironplate": "^2.4.0",
@@ -39,9 +42,12 @@
         "eslint-plugin-react-hooks": "^7.0.1",
         "eslint-plugin-unicorn": "^62.0.0",
         "globals": "^16.5.0",
+        "jsdom": "^31.3.0",
         "postcss": "^8.5.6",
+        "react-dom": "^19.2.3",
         "rollup": "^4.54.0",
-        "rollup-plugin-postcss": "^4.0.2"
+        "rollup-plugin-postcss": "^4.0.2",
+        "vitest": "^5.1.2"
     },
     "peerDependencies": {
         "react": "*",
