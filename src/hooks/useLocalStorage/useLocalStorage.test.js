@@ -1,3 +1,5 @@
+import { runInNewContext } from 'node:vm';
+
 import {
     act,
     cleanup,
@@ -46,6 +48,15 @@ describe('useLocalStorage', () => {
         });
         expect(result.current[0]).toBe(6);
         expect(localStorage.getItem('key')).toBe('6');
+    });
+
+    it('accepts an updater function of another realm, such as an iframe', () => {
+        const { result } = renderHook(() => useLocalStorage('key', 1));
+        act(() => {
+            result.current[1](runInNewContext('(value) => value + 1'));
+        });
+        expect(result.current[0]).toBe(2);
+        expect(localStorage.getItem('key')).toBe('2');
     });
 
     it('falls back to the initial value when the stored one is not valid JSON', () => {
