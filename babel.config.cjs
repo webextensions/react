@@ -6,9 +6,9 @@ const presets = [
         {
             // https://babeljs.io/docs/en/babel-preset-env#targets
             targets: {
-                chrome: '92',
-                firefox: '91',
-                safari: '14'
+                chrome: '120',
+                firefox: '121',
+                safari: '17.2'
             }
         }
     ]
