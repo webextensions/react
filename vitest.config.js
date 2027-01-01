@@ -1,5 +1,5 @@
 import { babel } from '@rollup/plugin-babel';
-import { defineConfig } from 'vitest/config'; // eslint-disable-line import/no-unresolved
+import { defineConfig } from 'vitest/config';
 
 const vitestConfig = defineConfig({
     plugins: [
@@ -19,5 +19,5 @@ const vitestConfig = defineConfig({
     }
 });
 
-// eslint-disable-next-line import/no-default-export
+// eslint-disable-next-line import-x/no-default-export
 export default vitestConfig;

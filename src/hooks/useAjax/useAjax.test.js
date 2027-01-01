@@ -27,10 +27,8 @@ describe('useAjax', () => {
     });
 
     it('goes from UNINITIALIZED through LOADING to LOADED, and can be reset', async () => {
-        let resolveAjax;
-        const ajaxCallAsync = vi.fn(() => new Promise((resolve) => {
-            resolveAjax = resolve;
-        }));
+        const response = Promise.withResolvers();
+        const ajaxCallAsync = vi.fn(() => response.promise);
         const { result } = renderHook(() => useAjax({ ajaxCallAsync }));
         expect(result.current[0]).toEqual({ readyState: UNINITIALIZED, data: null });
         expect(ajaxCallAsync).not.toHaveBeenCalled();
@@ -43,7 +41,7 @@ describe('useAjax', () => {
         expect(result.current[0]).toEqual({ readyState: LOADING, data: null });
 
         await act(async () => {
-            resolveAjax([null, 'data']);
+            response.resolve([null, 'data']);
             expect(await promise).toEqual([null, 'data']);
         });
         expect(result.current[0]).toEqual({ readyState: LOADED, data: 'data' });
