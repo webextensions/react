@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 const AfterDelay = function ({ children, delay }) {
     const [showChildren, setShowChildren] = useState(false);

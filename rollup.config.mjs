@@ -51,6 +51,7 @@ const configGenerator = function ({
         // Alternatively, try a library like https://www.npmjs.com/package/rollup-plugin-peer-deps-external
         external: [
             'react',
+            'react/jsx-runtime',
             'react-scroll-into-view-if-needed',
             'react-use',
             'throttle-debounce'

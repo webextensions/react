@@ -43,8 +43,10 @@ module.exports = [
         rules: {
             /* Begin: Temporarily turning off some rules */
             'jsx-a11y/click-events-have-key-events': 'off',
-            'jsx-a11y/no-static-element-interactions': 'off'
+            'jsx-a11y/no-static-element-interactions': 'off',
             /* End: Temporarily turning off some rules */
+
+            'react/react-in-jsx-scope': 'off' // JSX is compiled with the automatic runtime
         }
     }
 ];

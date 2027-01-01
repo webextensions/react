@@ -1,5 +1,3 @@
-import React from 'react';
-
 const copy = async function (simpleText) {
     try {
         await navigator.clipboard.writeText(simpleText);
