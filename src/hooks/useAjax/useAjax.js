@@ -57,6 +57,9 @@ const useAjax = function ({ ajaxCallAsync, refreshedAt, autoTrigger = false, deb
         if (autoTrigger) {
             triggerAjaxAsync(); // eslint-disable-line react-hooks/set-state-in-effect
         }
+
+        // `triggerAjaxAsync` is not listed as a dependency: it is a new function in every render, so that would send a
+        // request after each of them
     }, [refreshedAt, autoTrigger]); // eslint-disable-line react-hooks/exhaustive-deps
 
     return [
