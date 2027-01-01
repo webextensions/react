@@ -1,5 +1,6 @@
 // https://babeljs.io/docs/en/babel-preset-env
 const presets = [
+    '@babel/preset-react',
     [
         '@babel/preset-env',
         {
@@ -13,4 +14,8 @@ const presets = [
     ]
 ];
 
-module.exports = { presets };
+const plugins = [
+    '@babel/plugin-transform-runtime' // Required for the configuration `babelHelpers: 'runtime'` in rollup.config.mjs
+];
+
+module.exports = { presets, plugins };

@@ -28,24 +28,7 @@ const configGenerator = function ({
                 // babelHelpers: 'bundled',
                 babelHelpers: 'runtime',
 
-                exclude: 'node_modules/**',
-
-                presets: [
-                    '@babel/preset-react',
-                    [
-                        '@babel/preset-env',
-                        {
-                            targets: {
-                                chrome: '92',
-                                firefox: '91',
-                                safari: '14'
-                            }
-                        }
-                    ]
-                ],
-                plugins: [
-                    '@babel/plugin-transform-runtime' // Required if we wish to use configuration `babelHelpers: 'runtime'`
-                ]
+                exclude: 'node_modules/**'
             }),
             commonjs(),
             postcss({
