@@ -1,5 +1,8 @@
-import { useRef, useLayoutEffect, useEffect } from 'react';
-
+import {
+    useEffect,
+    useLayoutEffect,
+    useRef
+} from 'react';
 import { debounce } from 'throttle-debounce';
 
 // `useMinHeight` remembers the height of the last render and saves it in `localStorage`.

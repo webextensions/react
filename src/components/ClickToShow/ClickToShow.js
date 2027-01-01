@@ -1,7 +1,6 @@
 import React from 'react';
-import { useSetState } from 'react-use';
-
 import ReactScrollIntoViewIfNeeded from 'react-scroll-into-view-if-needed';
+import { useSetState } from 'react-use';
 
 const ClickToShow = function (props) {
     const [state, setStateClassic] = useSetState({

@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import {
+    useEffect,
+    useState
+} from 'react';
 
 import {
-    UNINITIALIZED,
-    LOADING,
+    ERROR,
     LOADED,
-    ERROR
+    LOADING,
+    UNINITIALIZED
 } from './readyStates.js';
 
 const useAjax = function ({ ajaxCallAsync, refreshedAt, autoTrigger = false, debug = false }) {
@@ -68,10 +71,10 @@ const useAjax = function ({ ajaxCallAsync, refreshedAt, autoTrigger = false, deb
 export { useAjax };
 
 export {
+    ERROR,
+    LOADED,
+    LOADING,
     READYSTATE,
     STATUSCODE,
-    UNINITIALIZED,
-    LOADING,
-    LOADED,
-    ERROR
+    UNINITIALIZED
 } from './readyStates.js';

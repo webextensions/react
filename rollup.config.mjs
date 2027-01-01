@@ -1,5 +1,5 @@
-import commonjs from '@rollup/plugin-commonjs';
 import { babel } from '@rollup/plugin-babel';
+import commonjs from '@rollup/plugin-commonjs';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import cssnano from 'cssnano';
 import postcss from 'rollup-plugin-postcss';
@@ -69,31 +69,31 @@ const configGenerator = function ({
 
 const rollupConfig = [
     configGenerator({
-        input:     'src/components/AfterDelay/AfterDelay.js',
+        input: 'src/components/AfterDelay/AfterDelay.js',
         output: { dir: 'components/AfterDelay/' }
     }),
     configGenerator({
-        input:     'src/components/ClickToShow/ClickToShow.js',
+        input: 'src/components/ClickToShow/ClickToShow.js',
         output: { dir: 'components/ClickToShow/' }
     }),
     configGenerator({
-        input:     'src/components/CopyIcon/CopyIcon.js',
+        input: 'src/components/CopyIcon/CopyIcon.js',
         output: { dir: 'components/CopyIcon/' }
     }),
     configGenerator({
-        input:     'src/components/Loading/Loading.js',
+        input: 'src/components/Loading/Loading.js',
         output: { dir: 'components/Loading/' }
     }),
     configGenerator({
-        input:     'src/hooks/useAjax/useAjax.js',
+        input: 'src/hooks/useAjax/useAjax.js',
         output: { dir: 'hooks/useAjax/' }
     }),
     configGenerator({
-        input:     'src/hooks/useLocalStorage/useLocalStorage.js',
+        input: 'src/hooks/useLocalStorage/useLocalStorage.js',
         output: { dir: 'hooks/useLocalStorage/' }
     }),
     configGenerator({
-        input:     'src/hooks/useMinHeight/useMinHeight.js',
+        input: 'src/hooks/useMinHeight/useMinHeight.js',
         output: { dir: 'hooks/useMinHeight/' }
     })
 ];
