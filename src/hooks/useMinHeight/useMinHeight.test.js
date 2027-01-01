@@ -3,7 +3,10 @@ import {
     cleanup,
     render
 } from '@testing-library/react';
-import { useEffect } from 'react';
+import {
+    StrictMode,
+    useEffect
+} from 'react';
 import {
     afterEach,
     beforeEach,
@@ -56,8 +59,8 @@ const advance = (ms) => {
 };
 
 let latest;
-const Box = function ({ withElement = true, ...options }) {
-    const result = useMinHeight({ key: 'box', ...options });
+const Box = function ({ name = 'box', withElement = true, ...options }) {
+    const result = useMinHeight({ key: name, ...options });
     const { ref } = result;
     useEffect(() => {
         latest = result;
@@ -141,5 +144,47 @@ describe('useMinHeight', () => {
         render(<Box ref={ownRef} baseKey="custom-" />);
         expect(latest.ref).toBe(ownRef);
         expect(ownRef.current.style.minHeight).toBe('90px');
+    });
+
+    it('does not put the saved height back on later renders', () => {
+        localStorage.setItem(STORAGE_KEY, '120');
+        const { getByTestId, rerender } = render(<Box timeout={1000} />);
+        advance(1000);
+        rerender(<Box timeout={1000} />);
+        expect(getByTestId('box').style.minHeight).toBe('');
+    });
+
+    it('applies the height saved for the new key when the key changes', () => {
+        localStorage.setItem(STORAGE_KEY, '120');
+        localStorage.setItem('useMinHeight-other', '240');
+        const { getByTestId, rerender } = render(<Box />);
+        rerender(<Box name="other" />);
+        expect(getByTestId('box').style.minHeight).toBe('240px');
+    });
+
+    it('uses a single observer and timer, and releases them when unmounted', () => {
+        const { getByTestId, rerender, unmount } = render(<Box />);
+        rerender(<Box />);
+        rerender(<Box />);
+        const element = getByTestId('box');
+        const countObserving = () => [...observers].filter((observer) => observer.targets.has(element)).length;
+        expect(countObserving()).toBe(1);
+        expect(observers.size).toBe(1);
+        expect(vi.getTimerCount()).toBe(1);
+
+        latest.removeMinHeight();
+        unmount();
+        expect(countObserving()).toBe(0);
+        expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('works in StrictMode', () => {
+        localStorage.setItem(STORAGE_KEY, '120');
+        const { getByTestId } = render(<StrictMode><Box timeout={1000} /></StrictMode>);
+        expect(getByTestId('box').style.minHeight).toBe('120px');
+        resizeTo(getByTestId('box'), 200);
+        advance(1000);
+        expect(getByTestId('box').style.minHeight).toBe('');
+        expect(localStorage.getItem(STORAGE_KEY)).toBe('200');
     });
 });
