@@ -34,7 +34,7 @@
         "@stylistic/eslint-plugin": "^6.1.2",
         "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",
-        "cssnano": "^7.1.9",
+        "cssnano": "^10.3.0",
         "eslint": "^10.17.0",
         "eslint-config-ironplate": "^4.1.0",
         "eslint-plugin-import-newlines": "^2.1.0",

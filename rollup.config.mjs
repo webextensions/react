@@ -34,13 +34,7 @@ const configGenerator = function ({
             postcss({
                 plugins: [
                     cssnano({
-                        preset: [
-                            'default',
-                            {
-                                // https://cssnano.co/docs/optimisations/normalizewhitespace/
-                                normalizeWhitespace: false
-                            }
-                        ]
+                        disable: ['normalizeWhitespace']
                     })
                 ],
                 extract: true,
