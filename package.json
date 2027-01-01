@@ -6,6 +6,13 @@
         "node": ">=22.12.0"
     },
     "type": "module",
+    "files": [
+        "components/",
+        "hooks/",
+        "src/",
+        "!src/eslint.config.js",
+        "!src/**/*.test.js"
+    ],
     "scripts": {
         "install-without-peerDependencies": "npm install --omit=peer",
         "clean:quick": "rm -rf components && rm -rf hooks",
