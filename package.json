@@ -18,8 +18,7 @@
         "lint": "    eslint --report-unused-disable-directives .",
         "lint:fix": "eslint --fix                              .",
         "vitest": "vitest run",
-        "test": "npm run lint && npm run vitest",
-        "postinstall": "./scripts/postinstall.sh"
+        "test": "npm run lint && npm run vitest"
     },
     "devDependencies": {
         "@babel/core": "^7.29.21",

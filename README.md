@@ -1,6 +1,15 @@
 # @webextensions/react
 React based Components and Hooks
 
+# Installation
+```sh
+$ npm install @webextensions/react
+```
+
+Also install its peerDependencies (and add them to your project's `package.json`):
+- To list them: `$ npm info "@webextensions/react" peerDependencies`
+- To install them: `$ npx install-peerdeps @webextensions/react`
+
 # Import
 
 ## Components
