@@ -1,11 +1,5 @@
 import React from 'react';
 
-// Note:
-//     Using it in the following way will cause some other complications (like package would contain many other dependencies)
-//         import ContentCopyIcon from '@mui/icons-material/ContentCopy.js';
-//     So, rather importing it from '@mui/icons-material'
-import { ContentCopy as ContentCopyIcon } from '@mui/icons-material';
-
 const copy = async function (simpleText) {
     try {
         await navigator.clipboard.writeText(simpleText);
@@ -15,15 +9,30 @@ const copy = async function (simpleText) {
     }
 };
 
+/*! "ContentCopy" icon: Material Icons by Google, Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0) */
 const CopyIcon = function ({ data }) {
     return (
-        <ContentCopyIcon
-            style={{ cursor: 'pointer' }}
+        // Drawn inline, at the size of the text around it
+        <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            style={{
+                flexShrink: 0,
+                display: 'inline-block',
+                width: '1em',
+                height: '1em',
+                fontSize: 'inherit',
+                fill: 'currentColor',
+                userSelect: 'none',
+                cursor: 'pointer'
+            }}
             onClick={() => {
                 copy(data);
             }}
-            fontSize="inherit"
-        />
+        >
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z" />
+        </svg>
     );
 };
 // CopyIcon.propTypes = {

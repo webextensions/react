@@ -44,7 +44,6 @@
         "rollup-plugin-postcss": "^4.0.2"
     },
     "peerDependencies": {
-        "@mui/icons-material": "*",
         "react": "*",
         "react-scroll-into-view-if-needed": "*",
         "react-use": "*",
